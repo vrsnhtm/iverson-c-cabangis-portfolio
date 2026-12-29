@@ -102,6 +102,7 @@ All other skills show: "No project in the details provided is linked to this ski
 - Open a project card to see **Problem**, **Solution**, and **Tools**. Use **Previous** and **Next project** to browse inside the dialog. Escape or the close button closes it.
 - In the transmittal demo, click **Mark as Arrived**, then **Confirm receipt**. Use **Reset demo** to start again.
 - Click a skill to highlight linked projects, or click one of the stack chips in the hero to jump to that skill.
+- Use the **Doomsday on/off** button on the portrait card to switch between the armored Doom portrait with the ember effect and your original photo. The suit and mask fly in together in 3D with a green trail and green rim glow, then land with a flash and a shockwave ring. A green glow and green sparks stay in the portrait and around the card while the effect is on. Both lift off when you turn the effect off. On desktop, move your mouse over the card to tilt it and move the warm light.
 - Expand a role in **Experience**.
 - Toggle light and dark mode. The choice is saved in the browser.
 - Submit the contact form to check inline validation and the email endpoint.
