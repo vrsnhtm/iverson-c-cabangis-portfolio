@@ -948,30 +948,6 @@
   }
 
   /* ---------------------------------------------------------------------
-     Christmas portrait toggle
-     --------------------------------------------------------------------- */
-  function initChristmasEffect() {
-    const card = $('#portrait-card');
-    const button = $('#christmas-toggle');
-    const label = $('#christmas-toggle-label');
-    if (!card || !button) return;
-
-    function applyChristmas(on) {
-      card.dataset.christmas = on ? 'on' : 'off';
-      button.setAttribute('aria-pressed', String(on));
-      button.setAttribute('aria-label', on ? 'Turn christmas effect off' : 'Turn christmas effect on');
-      if (label) label.textContent = on ? 'Christmas on' : 'Christmas off';
-    }
-
-    button.addEventListener('click', () => {
-      const next = card.dataset.christmas !== 'on';
-      applyChristmas(next);
-    });
-
-    applyChristmas(card.dataset.christmas === 'on');
-  }
-
-  /* ---------------------------------------------------------------------
      Mobile menu
      --------------------------------------------------------------------- */
   function initMobileMenu() {
@@ -1377,7 +1353,6 @@
   initDemo();
   initTimeline();
   initTheme();
-  initChristmasEffect();
   initMobileMenu();
   initScrollUi();
   initReveal();

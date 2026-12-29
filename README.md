@@ -102,7 +102,6 @@ All other skills show: "No project in the details provided is linked to this ski
 - Open a project card to see **Problem**, **Solution**, and **Tools**. Use **Previous** and **Next project** to browse inside the dialog. Escape or the close button closes it.
 - In the transmittal demo, click **Mark as Arrived**, then **Confirm receipt**. Use **Reset demo** to start again.
 - Click a skill to highlight linked projects, or click one of the stack chips in the hero to jump to that skill.
-- Use the **Christmas on/off** button on the portrait card to show or hide a Santa mustache and beard over the portrait.
 - Expand a role in **Experience**.
 - Toggle light and dark mode. The choice is saved in the browser.
 - Submit the contact form to check inline validation and the email endpoint.
