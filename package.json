@@ -1,0 +1,14 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio website for a web developer, built with HTML, Tailwind CSS, and JavaScript.",
+  "scripts": {
+    "css": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./styles.css --watch",
+    "check": "node --check script.js && node --check api/contact.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

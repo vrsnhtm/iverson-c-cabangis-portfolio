@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iverson C. Cabangis — Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Iverson C. Cabangis, a web developer who builds practical, reliable systems that solve real problems."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) root.classList.add('dark');
+        } catch (error) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body class="bg-canvas text-ink">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="reading-progress" aria-hidden="true">
+      <span id="reading-progress-bar"></span>
+    </div>
+
+    <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
+      <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
+        <a href="#top" class="group flex items-center gap-2.5 rounded-full" aria-label="Iverson C. Cabangis, back to top">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink font-mono text-[11px] font-semibold text-canvas transition group-hover:bg-accent group-hover:text-accent-ink dark:bg-accent dark:text-accent-ink">&lt;/&gt;</span>
+          <span class="text-sm font-extrabold tracking-[-0.02em] lg:hidden">Iverson C.</span>
+          <span class="hidden text-base font-extrabold tracking-[-0.02em] lg:inline">Iverson C. Cabangis</span>
+        </a>
+
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <a href="#projects" class="nav-link" data-nav-link="projects">Projects</a>
+          <a href="#demo" class="nav-link" data-nav-link="demo">Demo</a>
+          <a href="#skills" class="nav-link" data-nav-link="skills">Skills</a>
+          <a href="#experience" class="nav-link" data-nav-link="experience">Experience</a>
+          <a href="#contact" class="nav-link" data-nav-link="contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+            <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <button
+            id="mobile-menu-button"
+            type="button"
+            class="icon-btn md:hidden"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-line bg-surface/95 backdrop-blur-xl md:hidden">
+        <nav class="container-page flex flex-col gap-1 py-3" aria-label="Mobile">
+          <a href="#projects" class="mobile-link" data-mobile-link="projects"><span>Projects</span><span aria-hidden="true">↗</span></a>
+          <a href="#demo" class="mobile-link" data-mobile-link="demo"><span>Transmittal demo</span><span aria-hidden="true">↗</span></a>
+          <a href="#skills" class="mobile-link" data-mobile-link="skills"><span>Skills</span><span aria-hidden="true">↗</span></a>
+          <a href="#experience" class="mobile-link" data-mobile-link="experience"><span>Experience</span><span aria-hidden="true">↗</span></a>
+          <a href="#contact" class="mobile-link" data-mobile-link="contact"><span>Contact</span><span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="top" class="hero-surface relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 md:pb-24 lg:pt-36">
+        <div class="hero-grid-lines pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+        <div class="container-page">
+          <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+            <div class="lg:col-span-7">
+              <p class="eyebrow-pill">
+                <span class="relative flex h-2 w-2" aria-hidden="true">
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+                  <span class="relative inline-flex h-2 w-2 rounded-full bg-ink"></span>
+                </span>
+                Web Developer
+              </p>
+
+              <h1 class="mt-6 font-display text-[3.3rem] font-extrabold leading-[0.9] tracking-[-0.065em] sm:text-6xl lg:text-[4.75rem] xl:text-[5.5rem]">
+                Iverson C. Cabangis<span class="text-live">.</span>
+              </h1>
+
+              <p class="body-lead mt-6 max-w-xl">
+                I build practical, reliable systems that solve real problems. I am comfortable with Django, MySQL, Supabase, Vercel, and AI workflows.
+              </p>
+
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="#projects" class="btn btn-primary">
+                  View projects
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                  </svg>
+                </a>
+                <a href="/resume.pdf" download class="btn btn-secondary">
+                  Download resume
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                2 live websites <span class="mx-1 text-live" aria-hidden="true">·</span> 5 company systems
+              </p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div id="doom-card" class="doom-card relative mx-auto w-full max-w-md lg:mr-0" data-doom="on">
+                <div class="doom-aura" aria-hidden="true"></div>
+
+                <div class="doom-shell relative rounded-[2rem] p-3">
+                  <div class="doom-inner overflow-hidden rounded-[1.5rem]">
+                    <div class="doom-bar flex items-center justify-between gap-3 px-4 py-3.5">
+                      <div class="flex items-center gap-1.5" aria-hidden="true">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffb347]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff6a2a]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#c92a14]"></span>
+                      </div>
+                      <span class="hidden whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f5c9a8]/70 sm:inline">profile.card</span>
+                      <button
+                        id="doom-toggle"
+                        type="button"
+                        class="doom-toggle"
+                        aria-pressed="true"
+                        aria-label="Turn doomsday effect off"
+                        title="Turn the doomsday effect on or off"
+                      >
+                        <span class="doom-toggle-dot" aria-hidden="true"></span>
+                        <span id="doom-toggle-label">Doomsday on</span>
+                      </button>
+                    </div>
+
+                    <figure class="doom-frame relative isolate m-0 aspect-[4/5]">
+                      <div class="doom-visual absolute inset-0 overflow-hidden">
+                      <img
+                        id="doom-photo-plain"
+                        src="./assets/iverson-cabangis.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        width="768"
+                        height="1271"
+                        class="doom-photo doom-photo--plain absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                      />
+                      <img
+                        id="doom-photo-masked"
+                        src="./assets/iverson-cabangis-doom.jpg"
+                        alt="Portrait of Iverson C. Cabangis wearing a silver mask, dark green hooded cloak, and dark chainmail armor with silver clasps."
+                        width="768"
+                        height="1271"
+                        class="doom-photo doom-photo--masked absolute inset-0 h-full w-full object-cover"
+                        fetchpriority="high"
+                      />
+                      <div class="doom-grade" aria-hidden="true"></div>
+                      <div class="doom-burn" aria-hidden="true"></div>
+                      <svg class="doom-cracks" viewBox="0 0 400 500" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="doom-crack-gradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffe29a" />
+                            <stop offset="0.55" stop-color="#ff7a1f" />
+                            <stop offset="1" stop-color="#c81e0e" />
+                          </linearGradient>
+                        </defs>
+                        <g class="doom-cracks-glow" stroke="#ff5a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M0 408 44 392 60 366 96 372 118 342 150 352" />
+                          <path d="M400 430 362 405 346 372 310 380 282 350 248 360" />
+                          <path d="M196 500 186 470 206 448 188 424 214 404" />
+                          <path d="M400 104 372 118 360 144 334 140" />
+                        </g>
+                        <g class="doom-cracks-core" stroke="url(#doom-crack-gradient)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M0 408 44 392 60 366 96 372 118 342 150 352" />
+                          <path d="M400 430 362 405 346 372 310 380 282 350 248 360" />
+                          <path d="M196 500 186 470 206 448 188 424 214 404" />
+                          <path d="M400 104 372 118 360 144 334 140" />
+                        </g>
+                      </svg>
+                      <div class="doom-embers" aria-hidden="true">
+                        <span class="doom-ember--green" style="--x: 6%; --d: 5.6s; --delay: -0.6s; --size: 3px; --drift: -26px"></span>
+                        <span style="--x: 14%; --d: 4.4s; --delay: -2.1s; --size: 4px; --drift: 18px"></span>
+                        <span class="doom-ember--green" style="--x: 23%; --d: 6.2s; --delay: -3.4s; --size: 2px; --drift: -34px"></span>
+                        <span style="--x: 32%; --d: 5.1s; --delay: -1.3s; --size: 3px; --drift: 22px"></span>
+                        <span style="--x: 41%; --d: 4.7s; --delay: -4.2s; --size: 5px; --drift: -16px"></span>
+                        <span class="doom-ember--green" style="--x: 49%; --d: 5.9s; --delay: -2.8s; --size: 2px; --drift: 28px"></span>
+                        <span style="--x: 57%; --d: 4.3s; --delay: -0.9s; --size: 4px; --drift: -20px"></span>
+                        <span class="doom-ember--green" style="--x: 65%; --d: 6.4s; --delay: -3.9s; --size: 3px; --drift: 32px"></span>
+                        <span style="--x: 73%; --d: 5.3s; --delay: -1.7s; --size: 2px; --drift: -24px"></span>
+                        <span style="--x: 81%; --d: 4.8s; --delay: -4.6s; --size: 5px; --drift: 16px"></span>
+                        <span class="doom-ember--green" style="--x: 89%; --d: 5.8s; --delay: -2.4s; --size: 3px; --drift: -30px"></span>
+                        <span style="--x: 95%; --d: 4.6s; --delay: -1.1s; --size: 4px; --drift: 20px"></span>
+                      </div>
+                      <div class="doom-verdant" aria-hidden="true"></div>
+                      <div class="doom-spotlight" aria-hidden="true"></div>
+                      <div class="doom-vignette" aria-hidden="true"></div>
+                      </div>
+                      <img
+                        class="doom-suit-trail absolute inset-0 h-full w-full object-cover"
+                        src="./assets/doom-suit.webp"
+                        alt=""
+                        aria-hidden="true"
+                        width="768"
+                        height="1271"
+                        draggable="false"
+                      />
+                      <img
+                        id="doom-suit"
+                        class="doom-suit absolute inset-0 h-full w-full object-cover"
+                        src="./assets/doom-suit.webp"
+                        alt=""
+                        aria-hidden="true"
+                        width="768"
+                        height="1271"
+                        draggable="false"
+                      />
+                      <img
+                        class="doom-mask-trail absolute inset-0 h-full w-full object-cover"
+                        src="./assets/doom-mask.png"
+                        alt=""
+                        aria-hidden="true"
+                        width="768"
+                        height="1271"
+                        draggable="false"
+                      />
+                      <img
+                        id="doom-mask"
+                        src="./assets/doom-mask.png"
+                        alt=""
+                        aria-hidden="true"
+                        width="768"
+                        height="1271"
+                        class="doom-mask absolute inset-0 h-full w-full object-cover"
+                        draggable="false"
+                      />
+                      <div class="doom-flash" aria-hidden="true"></div>
+                      <div class="doom-shockwave" aria-hidden="true"></div>
+                      <figcaption class="doom-plate absolute bottom-4 left-4 right-4 z-20 flex items-end justify-between gap-3">
+                        <span class="rounded-2xl border border-white/15 bg-black/55 px-3.5 py-2.5 backdrop-blur-md">
+                          <span class="block font-display text-sm font-extrabold tracking-[-0.02em] text-white">Iverson C. Cabangis</span>
+                          <span class="mt-0.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ffd0a6]">Web Developer</span>
+                        </span>
+                      </figcaption>
+                    </figure>
+
+                    <div class="doom-info px-4 pb-4 pt-4">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5c9a8]/65">stack</span>
+                        <button type="button" class="stack-chip" data-skill-jump="Django" aria-label="Django: highlight matching projects">Django</button>
+                        <button type="button" class="stack-chip" data-skill-jump="MySQL" aria-label="MySQL: highlight matching projects">MySQL</button>
+                        <button type="button" class="stack-chip" data-skill-jump="Supabase" aria-label="Supabase: highlight matching projects">Supabase</button>
+                        <button type="button" class="stack-chip" data-skill-jump="Vercel" aria-label="Vercel: highlight matching projects">Vercel</button>
+                      </div>
+
+                      <a href="#demo" class="doom-demo-link mt-4 flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-sm font-bold">
+                        Try the transmittal demo
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="doom-badge absolute -right-3 -top-5 z-30 rotate-6 rounded-full px-3.5 py-2 font-mono text-[11px] font-bold shadow-card" aria-hidden="true">
+                  &lt;/&gt;
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <div class="container-page">
+          <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div class="max-w-2xl">
+              <p class="section-label"><span class="text-live">01</span> / Selected work</p>
+              <h2 class="display-title mt-3">Projects</h2>
+              <p class="body-lead mt-4">
+                Two live websites and five company systems. Filter the list, or open a card to see the problem, solution, and tools.
+              </p>
+            </div>
+            <div class="flex flex-col items-start gap-3 md:items-end">
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="filter-count">7</span></button>
+                <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Live websites <span class="filter-count">2</span></button>
+                <button type="button" class="filter-btn" data-filter="company" aria-pressed="false">Company systems <span class="filter-count">5</span></button>
+              </div>
+              <p id="project-results" class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted" role="status" aria-live="polite">Showing 7 projects</p>
+            </div>
+          </div>
+
+          <div id="project-grid" class="mt-10 grid scroll-mt-28 gap-5 md:grid-cols-2"></div>
+
+          <noscript>
+            <p class="mt-8 rounded-2xl border border-line bg-surface p-5 text-sm text-muted">
+              Enable JavaScript to load the project cards, filters, and detail views.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- Transmittal demo -->
+      <section id="demo" class="section">
+        <div class="container-page">
+          <div class="reveal max-w-2xl">
+            <p class="section-label"><span class="text-live">02</span> / Try it</p>
+            <h2 class="display-title mt-3">Transmittal demo</h2>
+            <p class="body-lead mt-4">
+              A package moves from In transit to Arrived to Received. Click the action button at each step. The admin tags the package, then the receiver confirms receipt.
+            </p>
+          </div>
+
+          <div class="reveal mt-10 overflow-hidden rounded-[2rem] border border-line bg-surface shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-8">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60"></span>
+                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-live"></span>
+                </span>
+                <span class="section-label text-ink">Interactive demo</span>
+                <span class="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Fake data</span>
+              </div>
+              <p class="order-last w-full text-xs text-muted sm:order-none sm:w-auto sm:text-sm">Nothing is sent or saved.</p>
+              <button id="demo-reset" type="button" class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-canvas px-3.5 text-xs font-bold text-ink transition hover:border-ink hover:bg-accent hover:text-accent-ink">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+                </svg>
+                Reset demo
+              </button>
+            </div>
+
+            <div class="grid lg:grid-cols-12">
+              <div class="p-5 sm:p-8 lg:col-span-7">
+                <div class="flex flex-wrap items-start gap-4">
+                  <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent text-accent-ink" aria-hidden="true">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7Z" />
+                      <path d="m3.3 8.7 8.7 5.2 8.7-5.2M12 21v-7.1" />
+                    </svg>
+                  </span>
+                  <div class="min-w-[11rem] flex-1">
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Tracking · DEMO-2048</p>
+                    <h3 class="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em]">Demo package</h3>
+                    <p class="mt-1 text-sm text-muted">Sample item · Sender A to Receiver B</p>
+                  </div>
+                  <span id="demo-status-badge" class="status-badge ml-auto border-live/30 bg-live/10 text-live">
+                    <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                    <span id="demo-status-text">In transit</span>
+                  </span>
+                </div>
+
+                <ol class="mt-9 flex items-start" aria-label="Package progress">
+                  <li class="demo-step is-active" data-step="transit">
+                    <span class="demo-marker" aria-hidden="true">1</span>
+                    <span class="demo-step-label">In transit</span>
+                  </li>
+                  <li class="demo-step" data-step="arrived">
+                    <span class="demo-marker" aria-hidden="true">2</span>
+                    <span class="demo-step-label">Arrived</span>
+                  </li>
+                  <li class="demo-step" data-step="received">
+                    <span class="demo-marker" aria-hidden="true">3</span>
+                    <span class="demo-step-label">Received</span>
+                  </li>
+                </ol>
+
+                <div class="mt-8 rounded-2xl border border-line bg-canvas p-4 sm:p-5">
+                  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p id="demo-actor-label" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Acting as admin</p>
+                      <p id="demo-action-hint" class="mt-1 text-sm font-semibold text-ink">Next: tag the package as Arrived.</p>
+                    </div>
+                    <button id="demo-action" type="button" class="btn btn-primary shrink-0">
+                      <span id="demo-action-label">Mark as Arrived</span>
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p id="demo-success" class="mt-4 rounded-xl border border-accent bg-accent/20 px-4 py-3 text-sm font-semibold text-ink" role="status" hidden>
+                    Delivery complete. The receiver confirmed receipt.
+                  </p>
+                </div>
+
+                <p class="mt-4 text-xs leading-relaxed text-muted">
+                  Admin tags In transit and Arrived. The receiver confirms receipt. Demo data resets when you reload.
+                </p>
+              </div>
+
+              <div class="border-t border-line bg-canvas/70 p-5 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-xl font-extrabold tracking-[-0.025em]">Activity log</h3>
+                  <span id="demo-log-count" class="rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">1 step</span>
+                </div>
+                <p class="mt-1.5 text-sm text-muted">Each click adds a timestamped entry.</p>
+
+                <ol id="demo-log" class="mt-6 space-y-5" aria-live="polite" aria-relevant="additions text">
+                  <li class="log-entry" data-status="transit">
+                    <p class="text-sm font-bold">In transit</p>
+                    <p class="mt-0.5 text-sm text-muted">Admin tagged the package as In transit.</p>
+                    <p class="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted">Admin</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section">
+        <div class="container-page">
+          <div class="reveal max-w-2xl">
+            <p class="section-label"><span class="text-live">03</span> / Toolkit</p>
+            <h2 class="display-title mt-3">Skills</h2>
+            <p class="body-lead mt-4">
+              Click a skill to see which projects use it. Linked projects appear in the panel and get a bright outline in the project list.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 lg:grid-cols-12 lg:items-start">
+            <div class="reveal rounded-[2rem] border border-line bg-surface p-5 sm:p-8 lg:col-span-7">
+              <div class="space-y-6">
+                <div>
+                  <h3 class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Frontend</h3>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <button type="button" class="skill-chip" data-skill="Angular" aria-pressed="false">Angular</button>
+                    <button type="button" class="skill-chip" data-skill="TypeScript" aria-pressed="false">TypeScript</button>
+                    <button type="button" class="skill-chip" data-skill="HTML" aria-pressed="false">HTML</button>
+                    <button type="button" class="skill-chip" data-skill="CSS" aria-pressed="false">CSS</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Backend &amp; data</h3>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <button type="button" class="skill-chip" data-skill="Django" aria-pressed="false">Django</button>
+                    <button type="button" class="skill-chip" data-skill="Python" aria-pressed="false">Python</button>
+                    <button type="button" class="skill-chip" data-skill="Java" aria-pressed="false">Java</button>
+                    <button type="button" class="skill-chip" data-skill="MySQL" aria-pressed="false">MySQL</button>
+                    <button type="button" class="skill-chip" data-skill="Supabase" aria-pressed="false">Supabase</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Deploy &amp; AI</h3>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <button type="button" class="skill-chip" data-skill="Vercel" aria-pressed="false">Vercel</button>
+                    <button type="button" class="skill-chip" data-skill="Prompt Engineering" aria-pressed="false">Prompt Engineering</button>
+                    <button type="button" class="skill-chip" data-skill="Claude AI" aria-pressed="false">Claude AI</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Workplace &amp; design</h3>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <button type="button" class="skill-chip" data-skill="Microsoft Office" aria-pressed="false">Microsoft Office</button>
+                    <button type="button" class="skill-chip" data-skill="Google Workspace" aria-pressed="false">Google Workspace</button>
+                    <button type="button" class="skill-chip" data-skill="Graphic Design" aria-pressed="false">Graphic Design</button>
+                    <button type="button" class="skill-chip" data-skill="Canva" aria-pressed="false">Canva</button>
+                    <button type="button" class="skill-chip" data-skill="Photoshop" aria-pressed="false">Photoshop</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Support</h3>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <button type="button" class="skill-chip" data-skill="Troubleshooting" aria-pressed="false">Troubleshooting</button>
+                    <button type="button" class="skill-chip" data-skill="Hardware and Software Support" aria-pressed="false">Hardware and Software Support</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-7 border-t border-line pt-5 text-xs leading-relaxed text-muted">
+                Skill links follow the project details only. Click a selected skill again to clear it.
+              </p>
+            </div>
+
+            <aside class="reveal lg:sticky lg:top-24 lg:col-span-5" aria-label="Projects matched to the selected skill">
+              <div id="skill-panel" class="rounded-[2rem] border border-line bg-surface p-5 shadow-card sm:p-8" aria-live="polite">
+                <div class="flex items-start gap-4">
+                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent text-accent-ink" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4l7.1 16 2.2-6.7L20 11 4 4Z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="section-label">Skill explorer</p>
+                    <h3 class="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em]">Pick a skill</h3>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-muted">
+                  Click any skill on the left. Projects that use it will appear here and get a bright outline in the project list.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-2" aria-hidden="true">
+                  <span class="tool-chip">Django</span>
+                  <span class="tool-chip">MySQL</span>
+                  <span class="tool-chip">Vercel</span>
+                </div>
+                <p class="mt-3 text-xs text-muted">These three skills link to projects in the details provided.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="section">
+        <div class="container-page">
+          <div class="reveal max-w-2xl">
+            <p class="section-label"><span class="text-live">04</span> / Background</p>
+            <h2 class="display-title mt-3">Experience</h2>
+            <p class="body-lead mt-4">Click a role to expand the details, tools, and training.</p>
+          </div>
+
+          <ol class="mt-10 space-y-4">
+            <li class="timeline-item reveal">
+              <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="experience-accenture">
+                <span class="flex min-w-0 items-start gap-4">
+                  <span class="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent font-mono text-xs font-bold text-accent-ink sm:grid" aria-hidden="true">01</span>
+                  <span class="block">
+                    <span class="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-live">June – November 2026</span>
+                    <span class="mt-1 block font-display text-xl font-extrabold tracking-[-0.025em] sm:text-2xl">Web Packed Development Associate</span>
+                    <span class="mt-1 block text-sm font-semibold text-muted">Accenture</span>
+                    <span class="mt-2 block text-sm text-muted">Website build with Angular, TypeScript, and Claude AI.</span>
+                  </span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </button>
+              <div id="experience-accenture" class="timeline-panel" hidden>
+                <div class="border-t border-line px-5 pb-6 pt-5 sm:px-6">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">What I did</p>
+                  <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
+                    <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-live" aria-hidden="true"></span><span>Built a functional responsive website.</span></li>
+                    <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-live" aria-hidden="true"></span><span>Used Angular and TypeScript, with Claude AI for learning and debugging.</span></li>
+                    <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-live" aria-hidden="true"></span><span>Completed Percipio training in Claude AI, Generative AI, and Claude AI in Business Associate.</span></li>
+                  </ul>
+                  <div class="mt-5 flex flex-wrap gap-2" aria-label="Tools used">
+                    <span class="tool-chip">Angular</span>
+                    <span class="tool-chip">TypeScript</span>
+                    <span class="tool-chip">Claude AI</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item reveal">
+              <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="experience-cdc">
+                <span class="flex min-w-0 items-start gap-4">
+                  <span class="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent font-mono text-xs font-bold text-accent-ink sm:grid" aria-hidden="true">02</span>
+                  <span class="block">
+                    <span class="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-live">January – March 2026</span>
+                    <span class="mt-1 block font-display text-xl font-extrabold tracking-[-0.025em] sm:text-2xl">IT Intern</span>
+                    <span class="mt-1 block text-sm font-semibold text-muted">CDC Manufacturing Corporation</span>
+                    <span class="mt-2 block text-sm text-muted">Transmittal system and kitchenware picture finder.</span>
+                  </span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </button>
+              <div id="experience-cdc" class="timeline-panel" hidden>
+                <div class="border-t border-line px-5 pb-6 pt-5 sm:px-6">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">What I did</p>
+                  <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
+                    <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-live" aria-hidden="true"></span><span>Built the transmittal system with Django, MySQL, and SMTP email, with one co-intern.</span></li>
+                    <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-live" aria-hidden="true"></span><span>Built a kitchenware picture finder.</span></li>
+                  </ul>
+                  <div class="mt-5 flex flex-wrap gap-2" aria-label="Tools used">
+                    <span class="tool-chip">Django</span>
+                    <span class="tool-chip">MySQL</span>
+                    <span class="tool-chip">SMTP email</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div id="credentials" class="mt-16 grid scroll-mt-24 gap-5 md:grid-cols-2">
+            <div class="reveal rounded-[1.75rem] border border-line bg-surface p-6 sm:p-8">
+              <p class="section-label">Education</p>
+              <ul class="mt-6 space-y-6">
+                <li class="border-l-2 border-accent pl-5">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-live">2026</p>
+                  <h3 class="mt-1.5 font-display text-xl font-extrabold tracking-[-0.025em]">Bachelor of Science Information Technology</h3>
+                  <p class="mt-1 text-sm text-muted">City of Malabon University</p>
+                  <p class="mt-3 inline-flex rounded-full border border-ink bg-accent px-3 py-1 text-xs font-bold text-accent-ink">Magna Cum Laude</p>
+                </li>
+                <li class="border-l-2 border-line pl-5">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">2022</p>
+                  <h3 class="mt-1.5 font-display text-xl font-extrabold tracking-[-0.025em]">General Academic Strand</h3>
+                  <p class="mt-1 text-sm text-muted">Arellano Elisa Esguerra Campus</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="reveal rounded-[1.75rem] border border-line bg-surface p-6 sm:p-8">
+              <p class="section-label">Certifications</p>
+              <ul class="mt-6 space-y-6">
+                <li class="border-l-2 border-accent pl-5">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-live">Civil Service Eligible</p>
+                  <h3 class="mt-1.5 font-display text-xl font-extrabold tracking-[-0.025em]">Honor Graduate Eligibility (PD 907)</h3>
+                </li>
+                <li class="border-l-2 border-line pl-5">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Cisco</p>
+                  <h3 class="mt-1.5 font-display text-xl font-extrabold tracking-[-0.025em]">Python Essentials 1</h3>
+                  <a
+                    href="https://www.credly.com/badges/d0415dd0-3f91-4ffa-abc7-5c5145d43fce/print"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-ink underline decoration-live/60 decoration-2 underline-offset-4 transition hover:text-live"
+                  >
+                    View badge
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="container-page">
+          <div class="reveal overflow-hidden rounded-[2rem] border border-line bg-surface shadow-card">
+            <div class="grid lg:grid-cols-12">
+              <div class="relative overflow-hidden border-b border-white/10 bg-[#101511] p-7 text-[#f4f1e8] sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+                <div class="pointer-events-none absolute -bottom-10 -right-6 select-none font-display text-[11rem] font-extrabold leading-none tracking-[-0.08em] text-white/[0.045]" aria-hidden="true">&lt;/&gt;</div>
+                <div class="relative">
+                  <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b9f060]">05 / Contact</p>
+                  <h2 class="mt-3 font-display text-4xl font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-5xl">Let's build something reliable.</h2>
+                  <p class="mt-4 max-w-md text-base leading-relaxed text-[#f4f1e8]/70">
+                    Have a role or a project in mind? Send a message, or reach me through the links below.
+                  </p>
+
+                  <div class="mt-8">
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f4f1e8]/50">Email</p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2.5">
+                      <a id="contact-email-link" href="mailto:your.email@example.com" class="break-all text-sm font-semibold underline decoration-[#b9f060]/70 underline-offset-4 transition hover:text-[#b9f060] sm:text-base">your.email@example.com</a>
+                      <button id="copy-email" type="button" class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 text-xs font-semibold text-[#f4f1e8]/80 transition hover:border-[#b9f060] hover:text-[#b9f060]" aria-label="Copy email address">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="9" y="9" width="11" height="11" rx="2" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        <span id="copy-email-label">Copy</span>
+                      </button>
+                    </div>
+                    <p id="copy-status" class="sr-only" role="status"></p>
+                  </div>
+
+                  <div class="mt-8">
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f4f1e8]/50">Elsewhere</p>
+                    <div class="mt-3 flex flex-wrap gap-2.5">
+                      <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-[#f4f1e8] transition hover:border-[#b9f060] hover:bg-[#b9f060] hover:text-[#11180d]">
+                        GitHub
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                      </a>
+                      <a href="https://www.linkedin.com/in/your-linkedin-handle" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-[#f4f1e8] transition hover:border-[#b9f060] hover:bg-[#b9f060] hover:text-[#11180d]">
+                        LinkedIn
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-7 sm:p-10 lg:col-span-7">
+                <p class="section-label">Send a message</p>
+                <h3 class="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">Tell me about the role or project.</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">Fields marked with <span class="text-live">*</span> are required.</p>
+
+                <form id="contact-form" class="mt-7" novalidate>
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="name" class="field-label">Name <span class="text-live" aria-hidden="true">*</span></label>
+                      <input id="name" name="name" type="text" class="field-input" placeholder="Your name" autocomplete="name" required maxlength="100" aria-describedby="name-error" />
+                      <p id="name-error" class="field-error" aria-live="polite"></p>
+                    </div>
+                    <div>
+                      <label for="email" class="field-label">Email <span class="text-live" aria-hidden="true">*</span></label>
+                      <input id="email" name="email" type="email" class="field-input" placeholder="you@example.com" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="email-error" />
+                      <p id="email-error" class="field-error" aria-live="polite"></p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5">
+                    <div class="flex items-center justify-between gap-3">
+                      <label for="message" class="field-label">Message <span class="text-live" aria-hidden="true">*</span></label>
+                      <span id="message-count" class="mb-2 font-mono text-[10px] font-medium text-muted">0 / 3000</span>
+                    </div>
+                    <textarea id="message" name="message" rows="5" class="field-input resize-y" placeholder="A short note about the role, project, or question." required maxlength="3000" aria-describedby="message-error message-count"></textarea>
+                    <p id="message-error" class="field-error" aria-live="polite"></p>
+                  </div>
+
+                  <div class="hp-field" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <button id="contact-submit" type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">
+                    <span id="contact-submit-label">Send message</span>
+                    <svg id="contact-submit-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" />
+                    </svg>
+                    <svg id="contact-submit-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                      <path d="M21 12a9 9 0 1 1-6.2-8.56" />
+                    </svg>
+                  </button>
+
+                  <div id="form-status" class="mt-5 hidden rounded-2xl border px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></div>
+
+                  <p class="mt-4 text-xs leading-relaxed text-muted">
+                    Your message is sent through a contact service to my inbox. Your email address is used only to reply.
+                  </p>
+                </form>
+
+                <noscript>
+                  <p class="mt-5 rounded-2xl border border-line bg-canvas p-4 text-sm text-muted">
+                    The contact form needs JavaScript. Email me directly at
+                    <a class="font-semibold underline" href="mailto:your.email@example.com">your.email@example.com</a>.
+                  </p>
+                </noscript>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line py-8">
+      <div class="container-page flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:flex-wrap sm:text-left">
+        <p class="text-sm text-muted">© <span id="year">2026</span> Iverson C. Cabangis. All rights reserved.</p>
+        <p class="text-sm text-muted">Built with HTML, Tailwind CSS &amp; JavaScript.</p>
+        <a href="#top" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink underline decoration-live/60 decoration-2 underline-offset-4 transition hover:text-live">
+          Back to top
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+      <div id="project-dialog-content" class="dialog-scroll"></div>
+      <p id="project-dialog-status" class="sr-only" role="status" aria-live="polite"></p>
+    </dialog>
+  </body>
+</html>
