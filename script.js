@@ -948,110 +948,27 @@
   }
 
   /* ---------------------------------------------------------------------
-     Doomsday portrait toggle
+     Christmas portrait toggle
      --------------------------------------------------------------------- */
-  function initDoomEffect() {
-    const card = $('#doom-card');
-    const button = $('#doom-toggle');
-    const label = $('#doom-toggle-label');
-    const plainPhoto = $('#doom-photo-plain');
-    const maskedPhoto = $('#doom-photo-masked');
+  function initChristmasEffect() {
+    const card = $('#portrait-card');
+    const button = $('#christmas-toggle');
+    const label = $('#christmas-toggle-label');
     if (!card || !button) return;
 
-    const shell = $('.doom-shell', card);
-    const frame = $('.doom-frame', card);
-    const alts = {
-      plain: 'Portrait of Iverson C. Cabangis in a blue graduation sash.',
-      masked: 'Portrait of Iverson C. Cabangis wearing a silver mask, dark green hooded cloak, and dark chainmail armor with silver clasps.'
-    };
-
-    const FLY_IN_MS = 1280;
-    const FLY_OFF_MS = 880;
-    const LANDING_MS = 950;
-
-    let flightTimer = 0;
-    let landingTimer = 0;
-
-    function applyDoom(on) {
-      card.dataset.doom = on ? 'on' : 'off';
+    function applyChristmas(on) {
+      card.dataset.christmas = on ? 'on' : 'off';
       button.setAttribute('aria-pressed', String(on));
-      button.setAttribute('aria-label', on ? 'Turn doomsday effect off' : 'Turn doomsday effect on');
-      if (label) label.textContent = on ? 'Doomsday on' : 'Doomsday off';
-
-      // Only the photo the visitor can see is exposed to screen readers.
-      if (plainPhoto) {
-        plainPhoto.alt = on ? '' : alts.plain;
-        if (on) plainPhoto.setAttribute('aria-hidden', 'true');
-        else plainPhoto.removeAttribute('aria-hidden');
-      }
-      if (maskedPhoto) {
-        maskedPhoto.alt = on ? alts.masked : '';
-        if (on) maskedPhoto.removeAttribute('aria-hidden');
-        else maskedPhoto.setAttribute('aria-hidden', 'true');
-      }
-    }
-
-    function clearFlight() {
-      window.clearTimeout(flightTimer);
-      window.clearTimeout(landingTimer);
-      card.classList.remove('is-flying-in', 'is-flying-off', 'is-landing');
-    }
-
-    function settleFlight(on) {
-      card.classList.remove('is-flying-in', 'is-flying-off');
-      if (!on) return;
-
-      // Short flare when the mask locks onto the face.
-      card.classList.remove('is-landing');
-      void card.offsetWidth;
-      card.classList.add('is-landing');
-      landingTimer = window.setTimeout(() => card.classList.remove('is-landing'), LANDING_MS);
-    }
-
-    function playFlight(on) {
-      window.clearTimeout(flightTimer);
-      window.clearTimeout(landingTimer);
-      card.classList.remove('is-flying-in', 'is-flying-off', 'is-landing');
-      // Restart the 3D flight when the button is clicked again quickly.
-      void card.offsetWidth;
-      card.classList.add(on ? 'is-flying-in' : 'is-flying-off');
-      flightTimer = window.setTimeout(() => settleFlight(on), on ? FLY_IN_MS : FLY_OFF_MS);
+      button.setAttribute('aria-label', on ? 'Turn christmas effect off' : 'Turn christmas effect on');
+      if (label) label.textContent = on ? 'Christmas on' : 'Christmas off';
     }
 
     button.addEventListener('click', () => {
-      const next = card.dataset.doom === 'off';
-      applyDoom(next);
-      if (prefersReducedMotion) {
-        clearFlight();
-        return;
-      }
-      playFlight(next);
+      const next = card.dataset.christmas !== 'on';
+      applyChristmas(next);
     });
 
-    applyDoom(card.dataset.doom !== 'off');
-
-    // Pointer tilt and moving warm light, for mouse users without reduced motion.
-    if (shell && frame && !prefersReducedMotion) {
-      const handlePointer = (event) => {
-        if (event.pointerType && event.pointerType !== 'mouse') return;
-        const rect = card.getBoundingClientRect();
-        const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-        const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-        shell.style.setProperty('--tilt-y', ((x - 0.5) * 7).toFixed(2) + 'deg');
-        shell.style.setProperty('--tilt-x', ((0.5 - y) * 6).toFixed(2) + 'deg');
-        frame.style.setProperty('--glow-x', (x * 100).toFixed(1) + '%');
-        frame.style.setProperty('--glow-y', (y * 100).toFixed(1) + '%');
-      };
-      const resetPointer = () => {
-        shell.style.removeProperty('--tilt-y');
-        shell.style.removeProperty('--tilt-x');
-        frame.style.removeProperty('--glow-x');
-        frame.style.removeProperty('--glow-y');
-      };
-      card.addEventListener('pointermove', handlePointer);
-      card.addEventListener('pointerleave', resetPointer);
-      card.addEventListener('pointercancel', resetPointer);
-    }
+    applyChristmas(card.dataset.christmas === 'on');
   }
 
   /* ---------------------------------------------------------------------
@@ -1460,7 +1377,7 @@
   initDemo();
   initTimeline();
   initTheme();
-  initDoomEffect();
+  initChristmasEffect();
   initMobileMenu();
   initScrollUi();
   initReveal();
